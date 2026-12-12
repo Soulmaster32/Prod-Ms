@@ -92,7 +92,6 @@
       100% { transform: translate(35px, -30px) scale(1.08); }
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: rgba(203, 213, 225, 0.3); border-radius: 8px; }
     ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.38); border-radius: 8px; }
@@ -238,7 +237,8 @@
     .sidebar.collapsed .brand-text,
     .sidebar.collapsed .nav-label,
     .sidebar.collapsed .nav-badge,
-    .sidebar.collapsed .sidebar-footer-card {
+    .sidebar.collapsed .sidebar-footer-card,
+    .sidebar.collapsed .sidebar-mini-logos {
       display: none;
     }
 
@@ -251,9 +251,9 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 6px 8px 20px;
+      padding: 6px 8px 16px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.25);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .brand-emblem {
@@ -264,11 +264,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #0f766e, #1e3a8a);
-      color: #fff;
-      font-weight: 800;
-      font-size: 1.05rem;
-      box-shadow: 4px 4px 10px rgba(30, 58, 138, 0.28), -3px -3px 8px rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4px;
+      box-shadow: 4px 4px 10px rgba(148, 163, 184, 0.32), -3px -3px 8px rgba(255, 255, 255, 0.85);
+      overflow: hidden;
+    }
+
+    .brand-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .brand-text h2 {
@@ -283,6 +288,24 @@
       color: var(--text-muted);
       font-weight: 600;
       display: block;
+    }
+
+    .sidebar-mini-logos {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      margin-bottom: 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .sidebar-mini-logos img {
+      height: 26px;
+      max-width: 82px;
+      object-fit: contain;
     }
 
     .nav-menu {
@@ -534,10 +557,10 @@
     }
 
     .ky-paper-card {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.92);
       border: 2px solid #1e293b;
       border-radius: 12px;
-      padding: 20px 24px 18px;
+      padding: 18px 24px 18px;
       box-shadow:
         12px 14px 30px rgba(148, 163, 184, 0.3),
         -6px -6px 20px rgba(255, 255, 255, 0.8);
@@ -546,7 +569,7 @@
 
     .ky-header-grid {
       display: grid;
-      grid-template-columns: 1.05fr 1.25fr;
+      grid-template-columns: 1fr 1.25fr;
       gap: 18px;
       align-items: center;
       margin-bottom: 10px;
@@ -555,7 +578,7 @@
     .ky-logos-row {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 18px;
       flex-wrap: wrap;
     }
 
@@ -563,12 +586,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      max-height: 62px;
+      height: 64px;
     }
 
     .ky-logo-box img {
-      max-height: 58px;
-      max-width: 150px;
+      height: 58px;
+      width: auto;
+      max-width: 175px;
       object-fit: contain;
     }
 
@@ -1070,18 +1094,18 @@
 
     .logo-preview-frame {
       width: 100%;
-      height: 110px;
+      height: 115px;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 12px;
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.92);
       border-radius: 14px;
       border: 1px dashed rgba(100, 116, 139, 0.4);
     }
 
     .logo-preview-frame img {
-      max-height: 85px;
+      max-height: 88px;
       max-width: 100%;
       object-fit: contain;
     }
@@ -1142,7 +1166,6 @@
       font-weight: 600;
     }
 
-    /* Mobile Sidebar Toggle */
     .mobile-only { display: none; }
 
     @media (max-width: 1024px) {
@@ -1215,8 +1238,9 @@
         gap: 16px;
       }
       .print-logos img {
-        max-height: 54px;
-        max-width: 150px;
+        height: 54px;
+        width: auto;
+        max-width: 170px;
         object-fit: contain;
       }
       .print-meta {
@@ -1318,11 +1342,19 @@
     <aside class="sidebar glass-panel" id="sidebar">
       <div>
         <div class="sidebar-brand">
-          <div class="brand-emblem">KY</div>
+          <div class="brand-emblem">
+            <img id="sidebarBrandLogo" alt="Safety First Emblem" />
+          </div>
           <div class="brand-text">
             <h2>THPAL KY Portal</h2>
             <span>MS Section Safety</span>
           </div>
+        </div>
+
+        <div class="sidebar-mini-logos" title="Official Header Logos">
+          <img id="sideLogo1" alt="THPAL Logo" />
+          <img id="sideLogo2" alt="Mixed Sulphide Logo" />
+          <img id="sideLogo3" alt="Safety First Logo" />
         </div>
 
         <nav class="nav-menu">
@@ -1425,7 +1457,7 @@
           <form id="kyForm" class="ky-paper-card">
             <input type="hidden" id="recordId" value="" />
 
-            <!-- Header: 3 Logos + Date/Section/Name/Shifts -->
+            <!-- Header: 3 Attachment Logos + Date/Section/Name/Shifts -->
             <div class="ky-header-grid">
               <div class="ky-logos-row">
                 <div class="ky-logo-box"><img id="formLogo1" alt="THPAL Logo" /></div>
@@ -1652,17 +1684,17 @@
         <div class="glass-panel" style="padding:24px; margin-bottom:20px;">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px;">
             <div>
-              <h2 style="font-size:1.15rem; font-weight:800;">Header 3-Logo Configuration</h2>
-              <p style="font-size:0.84rem; color:var(--text-muted);">Customize the 3 official header logos shown on the KY Card and printed sheets.</p>
+              <h2 style="font-size:1.15rem; font-weight:800;">Header 3-Logo Configuration (Attachment Matched)</h2>
+              <p style="font-size:0.84rem; color:var(--text-muted);">Default logos match your KY Card attachment. You can also upload custom PNG/JPG/SVG files.</p>
             </div>
             <button class="neu-btn" id="resetLogosBtn">
-              <i class="fa-solid fa-rotate"></i> Restore Default 3 Logos
+              <i class="fa-solid fa-rotate"></i> Restore Attachment 3 Logos
             </button>
           </div>
 
           <div class="settings-grid">
             <div class="logo-upload-card neu-surface">
-              <strong>Logo 1: THPAL Main Logo</strong>
+              <strong>Logo 1: THPAL (Taganito HPAL)</strong>
               <div class="logo-preview-frame"><img id="previewLogo1" alt="Logo 1" /></div>
               <label class="neu-btn" style="width:100%;">
                 <i class="fa-solid fa-upload"></i> Upload Custom Image
@@ -1671,7 +1703,7 @@
             </div>
 
             <div class="logo-upload-card neu-surface">
-              <strong>Logo 2: Mixed Sulphide Emblem</strong>
+              <strong>Logo 2: Mixed Sulphide Plant</strong>
               <div class="logo-preview-frame"><img id="previewLogo2" alt="Logo 2" /></div>
               <label class="neu-btn" style="width:100%;">
                 <i class="fa-solid fa-upload"></i> Upload Custom Image
@@ -1734,48 +1766,74 @@
   <script>
     $(function () {
       /* =========================================================
-         1. DEFAULT 3 SVG LOGOS (THPAL, Mixed Sulphide, Safety First)
+         1. EXACT ATTACHMENT-MATCHED 3 LOGOS
+         - Logo 1: THPAL (Extended T top bar over HPAL + underline + Taganito HPAL Nickel Corporation)
+         - Logo 2: MIXED SULPHIDE PLANT (Dark ring, white curved text, geometric MS center emblem)
+         - Logo 3: SAFETY FIRST (Metallic grey ring, dark curved text, dark circle with bold white +)
       ========================================================= */
       const DEFAULT_LOGOS = {
         logo1: 'data:image/svg+xml;utf8,' + encodeURIComponent(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 75">
-            <rect width="220" height="75" fill="none"/>
-            <line x1="10" y1="14" x2="210" y2="14" stroke="#1f2937" stroke-width="4.5"/>
-            <text x="12" y="50" font-family="Arial Black, Arial, sans-serif" font-size="38" font-weight="900" letter-spacing="2" fill="#1f2937">THPAL</text>
-            <line x1="10" y1="56" x2="210" y2="56" stroke="#1f2937" stroke-width="2.5"/>
-            <text x="12" y="69" font-family="Arial, sans-serif" font-size="10.2" font-weight="700" fill="#1f2937">Taganito HPAL Nickel Corporation</text>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 265 82" width="265" height="82">
+            <!-- Extended T horizontal top bar -->
+            <rect x="6" y="10" width="248" height="5" fill="#23272d"/>
+            <!-- T vertical stem -->
+            <rect x="18" y="10" width="7.5" height="44" fill="#23272d"/>
+            <!-- HPAL bold geometric lettering -->
+            <text x="36" y="48" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="800" letter-spacing="4" fill="#23272d">HPAL</text>
+            <!-- Underline beneath HPAL -->
+            <rect x="35" y="51" width="219" height="3.2" fill="#23272d"/>
+            <!-- Subtitle -->
+            <text x="6" y="71" font-family="Arial, Helvetica, sans-serif" font-size="12.2" font-weight="700" letter-spacing="0.2" fill="#23272d">Taganito HPAL Nickel Corporation</text>
           </svg>
         `),
         logo2: 'data:image/svg+xml;utf8,' + encodeURIComponent(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#1f2937" stroke-width="4"/>
-            <circle cx="50" cy="50" r="30" fill="none" stroke="#1f2937" stroke-width="2.2"/>
-            <path id="topArc" d="M 16,50 A 34,34 0 1,1 84,50" fill="none"/>
-            <path id="botArc" d="M 20,56 A 32,32 0 0,0 80,56" fill="none"/>
-            <text font-family="Arial, sans-serif" font-size="8.4" font-weight="800" fill="#1f2937" letter-spacing="0.8">
-              <textPath href="#topArc" startOffset="50%" text-anchor="middle">MIXED SULPHIDE</textPath>
+          <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 112 112" width="112" height="112">
+            <defs>
+              <path id="msTop" d="M 19,56 A 37,37 0 1,1 93,56" />
+              <path id="msBot" d="M 11,56 A 45,45 0 0,0 101,56" />
+            </defs>
+            <!-- Outer dark ring -->
+            <circle cx="56" cy="56" r="50" fill="#23272d"/>
+            <!-- Inner white circle -->
+            <circle cx="56" cy="56" r="32" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+            <!-- Curved white text along dark band -->
+            <text font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="900" fill="#ffffff" letter-spacing="0.9">
+              <textPath xlink:href="#msTop" href="#msTop" startOffset="50%" text-anchor="middle">MIXEDSULPHIDE</textPath>
             </text>
-            <text font-family="Arial, sans-serif" font-size="8.4" font-weight="800" fill="#1f2937" letter-spacing="1.2">
-              <textPath href="#botArc" startOffset="50%" text-anchor="middle">PLANT</textPath>
+            <text font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="900" fill="#ffffff" letter-spacing="1.8">
+              <textPath xlink:href="#msBot" href="#msBot" startOffset="50%" text-anchor="middle">PLANT</textPath>
             </text>
-            <polygon points="50,30 68,48 50,66 32,48" fill="none" stroke="#1f2937" stroke-width="2.5"/>
-            <text x="50" y="54" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="16" font-weight="900" fill="#1f2937">MS</text>
+            <!-- Side separator dots -->
+            <circle cx="15" cy="56" r="2" fill="#ffffff"/>
+            <circle cx="97" cy="56" r="2" fill="#ffffff"/>
+            <!-- Center interlocking MS geometric emblem -->
+            <g fill="none" stroke="#23272d" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+              <polygon points="56,31 79,56 56,81 33,56"/>
+              <path d="M 41,62 L 41,46 L 56,59 L 71,46 L 71,62"/>
+              <path d="M 47,68 C 52,72 60,72 65,67"/>
+            </g>
           </svg>
         `),
         logo3: 'data:image/svg+xml;utf8,' + encodeURIComponent(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#1f2937" stroke-width="4"/>
-            <circle cx="50" cy="50" r="30" fill="none" stroke="#1f2937" stroke-width="2"/>
-            <path id="sfTop" d="M 16,50 A 34,34 0 1,1 84,50" fill="none"/>
-            <path id="sfBot" d="M 20,56 A 32,32 0 0,0 80,56" fill="none"/>
-            <text font-family="Arial, sans-serif" font-size="10" font-weight="900" fill="#1f2937" letter-spacing="1">
-              <textPath href="#sfTop" startOffset="50%" text-anchor="middle">SAFETY</textPath>
+          <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 112 112" width="112" height="112">
+            <defs>
+              <path id="sfTop" d="M 19,56 A 37,37 0 1,1 93,56" />
+              <path id="sfBot" d="M 11,56 A 45,45 0 0,0 101,56" />
+            </defs>
+            <!-- Metallic grey outer band -->
+            <circle cx="56" cy="56" r="50" fill="#d1d5db" stroke="#23272d" stroke-width="2.5"/>
+            <!-- Dark inner circle -->
+            <circle cx="56" cy="56" r="30.5" fill="#23272d"/>
+            <!-- Bold dark SAFETY FIRST curved text -->
+            <text font-family="Arial Black, Arial, sans-serif" font-size="11.5" font-weight="900" fill="#23272d" letter-spacing="1.2">
+              <textPath xlink:href="#sfTop" href="#sfTop" startOffset="50%" text-anchor="middle">SAFETY</textPath>
             </text>
-            <text font-family="Arial, sans-serif" font-size="10" font-weight="900" fill="#1f2937" letter-spacing="1.2">
-              <textPath href="#sfBot" startOffset="50%" text-anchor="middle">FIRST</textPath>
+            <text font-family="Arial Black, Arial, sans-serif" font-size="11.5" font-weight="900" fill="#23272d" letter-spacing="1.5">
+              <textPath xlink:href="#sfBot" href="#sfBot" startOffset="50%" text-anchor="middle">FIRST</textPath>
             </text>
-            <rect x="44" y="32" width="12" height="36" rx="2" fill="#1f2937"/>
-            <rect x="32" y="44" width="36" height="12" rx="2" fill="#1f2937"/>
+            <!-- Bold white center cross (+) -->
+            <rect x="49.5" y="34" width="13" height="44" rx="1.5" fill="#ffffff"/>
+            <rect x="34" y="49.5" width="44" height="13" rx="1.5" fill="#ffffff"/>
           </svg>
         `)
       };
@@ -1784,7 +1842,7 @@
          2. STORAGE KEYS & HELPERS
       ========================================================= */
       const STORAGE_RECORDS = 'thpal_ky_records_v1';
-      const STORAGE_LOGOS = 'thpal_ky_logos_v1';
+      const STORAGE_LOGOS = 'thpal_ky_logos_v2'; // v2 applies updated attachment-matched logos
       const STORAGE_NOTIFS = 'thpal_ky_notifs_v1';
 
       function toYMD(dateObj) {
@@ -1820,9 +1878,9 @@
 
       function applyLogos() {
         const logos = loadLogos();
-        $('#formLogo1, #previewLogo1').attr('src', logos.logo1);
-        $('#formLogo2, #previewLogo2').attr('src', logos.logo2);
-        $('#formLogo3, #previewLogo3').attr('src', logos.logo3);
+        $('#formLogo1, #previewLogo1, #sideLogo1').attr('src', logos.logo1);
+        $('#formLogo2, #previewLogo2, #sideLogo2').attr('src', logos.logo2);
+        $('#formLogo3, #previewLogo3, #sideLogo3, #sidebarBrandLogo').attr('src', logos.logo3);
       }
 
       function getSeedRecords() {
@@ -1931,9 +1989,9 @@
       ========================================================= */
       function showToast(message, type = 'info') {
         const iconMap = {
-          info: 'fa-circle-check text-teal-600',
-          warn: 'fa-triangle-exclamation text-amber-600',
-          danger: 'fa-circle-xmark text-red-600'
+          info: 'fa-circle-check',
+          warn: 'fa-triangle-exclamation',
+          danger: 'fa-circle-xmark'
         };
         const colorMap = {
           info: '#0f766e',
@@ -2369,13 +2427,11 @@
 
         const $grid = $('#calendarGrid').empty();
 
-        // Previous month trailing days
         for (let i = firstDay - 1; i >= 0; i--) {
           const dayNum = prevMonthDays - i;
           $grid.append(`<div class="cal-day other-month"><span class="cal-day-num">${dayNum}</span></div>`);
         }
 
-        // Current month days
         for (let d = 1; d <= daysInMonth; d++) {
           const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
           const count = countsByDate[dateStr] || 0;
@@ -2430,7 +2486,6 @@
       /* =========================================================
          9. EVENT LISTENERS (jQuery)
       ========================================================= */
-      // Sidebar navigation
       $('.nav-item').on('click', function () {
         switchView($(this).data('view'));
       });
@@ -2443,13 +2498,11 @@
         $('#sidebar').toggleClass('mobile-open');
       });
 
-      // Shift pill selection
       $('#shiftSelector').on('click', '.shift-pill', function () {
         $('.shift-pill').removeClass('selected');
         $(this).addClass('selected');
       });
 
-      // Quick New KY Button
       $('#quickNewBtn').on('click', function () {
         resetForm();
         switchView('formView');
@@ -2460,7 +2513,6 @@
         showToast('Form cleared for new entry.');
       });
 
-      // Save / Update KY Record
       $('#saveKyBtn').on('click', function () {
         const formEl = document.getElementById('kyForm');
         if (!formEl.reportValidity()) return;
@@ -2494,7 +2546,6 @@
         switchView('recordsView');
       });
 
-      // Print directly from Form
       $('#printCurrentFormBtn').on('click', function () {
         const rec = collectFormRecord();
         if (!rec.name && !rec.jobTitle) {
@@ -2504,7 +2555,6 @@
         printRecord(rec);
       });
 
-      // Records Filter Listeners
       $('#searchRecords, #filterDate, #filterShift').on('input change', renderRecordsTable);
       $('#clearFiltersBtn').on('click', function () {
         $('#searchRecords').val('');
@@ -2513,7 +2563,6 @@
         renderRecordsTable();
       });
 
-      // Table & Calendar Action Delegation
       $(document).on('click', '.view-rec-btn', function () {
         openDetailsModal($(this).data('id'));
       });
@@ -2544,7 +2593,6 @@
         }
       });
 
-      // Modal Buttons
       $('#closeModalBtn').on('click', function () {
         $('#detailsModal').fadeOut(200);
       });
@@ -2561,7 +2609,6 @@
         if (rec) printRecord(rec);
       });
 
-      // Calendar Navigation & Selection
       $('#prevMonthBtn').on('click', function () {
         activeCalendarMonth.setMonth(activeCalendarMonth.getMonth() - 1);
         renderCalendar();
@@ -2581,7 +2628,6 @@
         showToast(`Creating KY Card for ${selectedCalendarDate}`);
       });
 
-      // Notification Bell Dropdown
       $('#notifBellBtn').on('click', function (e) {
         e.stopPropagation();
         $('#notifDropdown').slideToggle(220);
@@ -2603,7 +2649,6 @@
         renderNotifications();
       });
 
-      // 3 Logos Custom Upload & Reset
       $('.logo-file-input').on('change', function (e) {
         const file = e.target.files[0];
         const slot = $(this).data('slot');
@@ -2622,10 +2667,9 @@
       $('#resetLogosBtn').on('click', function () {
         localStorage.removeItem(STORAGE_LOGOS);
         applyLogos();
-        showToast('Restored default 3 THPAL logos.');
+        showToast('Restored attachment-matched 3 THPAL logos.');
       });
 
-      // Export / Seed / Clear Data
       $('#exportJsonBtn').on('click', function () {
         const data = JSON.stringify(loadRecords(), null, 2);
         const blob = new Blob([data], { type: 'application/json' });
@@ -2657,7 +2701,6 @@
         }
       });
 
-      // Live Clock
       function updateClock() {
         const now = new Date();
         $('#liveClock').text(now.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) +
